@@ -1,5 +1,3 @@
-# SFCTA SimWrapper implementation notes
-
 ## Build instructions
 
 - First: install Nodejs from [nodejs.org](https://nodejs.org). We are currently using NodeJS 16 LTS
