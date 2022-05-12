@@ -8,7 +8,7 @@
 # get the code from Github
 git clone https://github.com/sfcta/simwrapper
 # Install all js library dependencies:
-npm ci 
+npm ci --force --no-optional
 ```
 
 Now you can run `npm run serve` to run a local dev build at <http://localhost:3000>. woot!
