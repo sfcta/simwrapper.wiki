@@ -51,7 +51,7 @@ cd dist
 zip -r simwrapper.zip *
 ```
 
-Then, copy that zip to prospector, unzip it into the simwrapper folder, and change permissions on those files so that the webserver process ("33.33") can read them:
+Then, copy that zip to prospector, unzip it into the `/www/simwrapper` folder, and change permissions on those files so that the webserver process ("33.33") can read them:
 
 **Note:** Prospector doesn't allow `scp` over VPN, but this works from machines inside the internal network. If you are using VPN, find another way to copy the file such as using Remote Desktop.
 
@@ -59,8 +59,9 @@ Then, copy that zip to prospector, unzip it into the simwrapper folder, and chan
 scp simwrapper.zip administrator@prospector:  #Don't forget that trailing :
 ssh administrator@prospector
 cd /www/simwrapper
+sudo rm -r /www/simwrapper/*
 sudo unzip /home/administrator/simwrapper.zip
-chown -R 33.33 *
+sudo chown -R 33.33 *
 ```
 
 The new version should now be live on <http://prospector/simwrapper>.
