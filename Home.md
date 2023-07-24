@@ -54,7 +54,8 @@ zip -r simwrapper.zip *
 Then, copy that zip to prospector, unzip it into the `/www/simwrapper` folder, and change permissions on those files so that the webserver process ("33.33") can read them:
 
 ```bash
-scp simwrapper.zip administrator@prospector:/www/simwrapper/simwrapper.zip  # this folder is sudo protector, so might have to scp to ~ first then mv
+# this folder is sudo protected, so might have to scp to ~ first then mv:
+scp simwrapper.zip administrator@prospector:/www/simwrapper/simwrapper.zip
 ssh administrator@prospector
 cd /www/simwrapper
 sudo unzip simwrapper.zip
