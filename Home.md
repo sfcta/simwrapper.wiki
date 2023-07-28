@@ -39,7 +39,7 @@ Now the SFCTA version has the latest and greatest. :-)
 
 ## How to push to sfcta.github.io/simwrapper
 
-  - Run `npm run deploy-sfcta` to build the site and push to <https://sfcta.github.io/simwrapper> (`deploy-sfcta` no longer exists. Modify from `scripts/deploy-ghpages.sh`)
+  - Run `npm run deploy-sfcta` to build the site and push to <https://sfcta.github.io/simwrapper> (`deploy-sfcta` no longer exists. Modify from `scripts/deploy-ghpages.sh` or make our own `deploy-sfcta` command in `packages.json`.)
   - (I'm trying to streamline the GitHub Pages instance by using GitHub Actions to build the page, but it's still janky. See Issues and other gh-pages-... branches)
 
 ## How to push to prospector
