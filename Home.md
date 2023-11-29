@@ -66,3 +66,11 @@ sudo chown -R 33.33 *
 **Note:** Prospector doesn't allow `scp` over VPN, but this works from machines inside the internal network. If you are using VPN, find another way to copy the file such as using Remote Desktop.
 
 Ok! The new version should now be live on <http://prospector/simwrapper>.
+
+## Mapping the model run directory.  
+SFCTA's simwrapper is configured to look for the model run directory at <http://prospector/champ_runs>.  For this to work, the virtual machine needs to be configured with the model run directory mapped to the correct location.  Check that the network drive is mounted by logging into the prospector vm, opening a file browser, and looking under "Network".  You should see "tda on <ip address>".  Then in a command window:
+
+```bash
+ssh administrator@prospector
+sudo mount -o username=<username> //<network_drive_ip_address>/<filepath> /www/champ_runs
+```
