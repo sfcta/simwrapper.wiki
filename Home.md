@@ -44,7 +44,7 @@ Now the SFCTA version has the latest and greatest. :-)
 
 ## How to push to prospector
 
-First, build the site and zip the contents of the build:
+Build the site and zip the contents of the build:
 
 ```bash
 npm run build
@@ -52,12 +52,17 @@ cd dist
 zip -r simwrapper.zip *
 ```
 
-Then, copy that zip to prospector, unzip it into the `/www/simwrapper` folder, and change permissions on those files so that the webserver process ("33.33") can read them:
+Copy that zip to prospector, backup the current instance on prospector at `/www/simwrapper`, then unzip it into the same folder, and change permissions on those files so that the webserver process ("33.33") can read them:
 
 ```bash
-# this folder is sudo protected, so might have to scp to ~ first then mv:
-scp simwrapper.zip administrator@prospector:/www/simwrapper/simwrapper.zip
-ssh administrator@prospector
+# this folder is sudo protected, so the following probably won't work:
+# scp simwrapper.zip administrator@prospector:/www/simwrapper/simwrapper.zip
+# instead, do it in a few steps
+scp simwrapper.zip administrator@prospector:~
+ssh administrator@prospector  # now we're in ~
+sudo mv /www/simwrapper /www/simwrapper-backup # backup
+sudo mkdir /www/simwrapper
+sudo mv simwrapper.zip /www/simwrapper/
 cd /www/simwrapper
 sudo unzip simwrapper.zip
 sudo chown -R 33.33 *
@@ -66,6 +71,8 @@ sudo chown -R 33.33 *
 **Note:** Prospector doesn't allow `scp` over VPN, but this works from machines inside the internal network. If you are using VPN, find another way to copy the file such as using Remote Desktop.
 
 Ok! The new version should now be live on <http://prospector/simwrapper>.
+
+Once it's verified that everything is working, you can delete `/www/simwrapper-backup` on prospector.
 
 ## Mapping the model run directory.  
 SFCTA's simwrapper is configured to look for the model run directory at <http://prospector/champ_runs>.  For this to work, the virtual machine needs to be configured with the model run directory mapped to the correct location.  Check that the network drive is mounted by logging into the prospector vm, opening a file browser, and looking under "Network".  You should see "tda on <ip address>".  Then in a command window:
