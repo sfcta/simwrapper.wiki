@@ -81,3 +81,4 @@ SFCTA's simwrapper is configured to look for the model run directory at <http://
 ssh administrator@prospector
 sudo mount -o username=<username> //<network_drive_ip_address>/<filepath> /www/champ_runs
 ```
+(Refer to Y:\warehouse\configs\simwrapper_map_drive.md for the exact command.)
