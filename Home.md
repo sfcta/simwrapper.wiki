@@ -11,6 +11,8 @@ git clone https://github.com/sfcta/simwrapper
 cd simwrapper
 # Install all js library dependencies:
 npm ci --force --no-optional
+# Tell git where 'upstream' is. This is the main repo where updates will be pulled from
+git remote add upstream https://github.com/simwrapper/simwrapper
 ```
 
 Now you can run `npm run serve` to run a local dev build at <http://localhost:3000>. woot!
@@ -20,9 +22,6 @@ Now you can run `npm run serve` to run a local dev build at <http://localhost:30
 The only changes that should be committed to THIS repo are SFCTA-specific changes: such as home page text & logos, file system roots, etc. Everything else -- bugfixes, features, etc -- should be committed to the **upstream** repo and then pulled here from upstream.
 
 The main SimWrapper repo is at [github.com/simwrapper/simwrapper](https://github.com/simwrapper/simwrapper). This is considered `upstream` and you can sync with the master branch there to get the latest changes.
-
-One time only, tell git where 'upstream' is:
-  - `git remote add upstream https://github.com/simwrapper/simwrapper`
 
 Then, whenever you want to synchronize with upstream:
 
