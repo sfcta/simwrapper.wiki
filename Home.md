@@ -7,6 +7,8 @@
 ```bash
 # get the code from Github
 git clone https://github.com/sfcta/simwrapper
+# navigated into new simwrapper dir
+cd simwrapper
 # Install all js library dependencies:
 npm ci --force --no-optional
 ```
