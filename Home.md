@@ -23,7 +23,7 @@ The only changes that should be committed to THIS repo are SFCTA-specific change
 
 The main SimWrapper repo is at [github.com/simwrapper/simwrapper](https://github.com/simwrapper/simwrapper). This is considered `upstream` and you can sync with the master branch there to get the latest changes.
 
-Then, whenever you want to synchronize with upstream:
+Whenever you want to synchronize with upstream:
 
 ```bash
 cd simwrapper # your local sfcta-simwrapper folder
