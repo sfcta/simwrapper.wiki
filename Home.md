@@ -10,7 +10,8 @@ git clone https://github.com/sfcta/simwrapper
 # navigated into new simwrapper dir
 cd simwrapper
 # Install all js library dependencies:
-# Note: previous instructions were 'npm ci --force --no-optional', but with current version of Node/npm this caused bugs with optional dependencies
+# Note: previous instructions were 'npm ci --force --no-optional', but with current version of npm 
+# this caused bugs with optional dependencies
 npm i
 # Tell git where 'upstream' is. This is the main repo where updates will be pulled from
 git remote add upstream https://github.com/simwrapper/simwrapper
